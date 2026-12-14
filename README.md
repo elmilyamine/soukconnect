@@ -10,6 +10,10 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 | --------------------- | ------------- | ------------------ |
 | Mohamed Amine El Mily | @elmilyamine  | Travail individuel |
 
+## Encadrement
+
+Projet réalisé individuellement sous l'encadrement du professeur dans le cadre du module M114.
+
 ## Installer le projet
 
 ```bash
@@ -46,12 +50,16 @@ ruff format --check .
 ## Structure du dépôt
 
 ```text
-soukconnect/   Code de l'application (paquet Python)
-tests/         Tests automatisés (pytest)
-web/           Pages web (ateliers A1 à A3, interface du TP8)
-docs/          Conception et documentation
-mesures/       Scripts de mesure de performance (TP4, TP5)
-IA.md          Journal d'utilisation de l'IA
+soukconnect/
+├── soukconnect/   Code de l'application (paquet Python)
+├── tests/         Tests automatisés (pytest)
+├── web/           Pages web (ateliers A1 à A3, interface du TP8)
+├── docs/          Conception et documentation
+├── mesures/       Scripts de mesure de performance (TP4, TP5)
+├── IA.md          Journal d'utilisation de l'IA
+├── README.md      Présentation du projet
+├── requirements.txt
+└── pyproject.toml
 ```
 
 ## Avancement
@@ -62,5 +70,5 @@ IA.md          Journal d'utilisation de l'IA
 - [ ] TP4 · Structures linéaires
 - [ ] TP5 · Arbres et complexité
 - [ ] TP6 · Tests et qualité
-- [ ] TP7 · Travail collaboratif
+- [ ] TP7 · Gestion des branches et Pull Requests
 - [ ] TP8 · API web et volet IA
