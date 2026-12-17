@@ -1,4 +1,3 @@
-
 """La coopérative : le « locataire » de la plateforme SaaS."""
 
 from __future__ import annotations

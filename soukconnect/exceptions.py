@@ -1,15 +1,11 @@
-"""Exceptions métier de SoukConnect.
-
-Une exception métier porte un nom qui parle au métier (StockInsuffisant)
-plutôt qu'une erreur technique générique (ValueError).
-"""
+"""Exceptions métier de SoukConnect."""
 
 
-class ErreurSoukConnect(Exception):
+class ErreurSoukConnectError(Exception):
     """Racine de toutes les erreurs métier du projet."""
 
 
-class StockInsuffisant(ErreurSoukConnect):
+class StockInsuffisantError(ErreurSoukConnectError):
     """La quantité demandée dépasse le stock disponible."""
 
     def __init__(self, sku: str, demande: int, disponible: int):
@@ -21,13 +17,20 @@ class StockInsuffisant(ErreurSoukConnect):
         self.disponible = disponible
 
 
-class QuantiteInvalide(ErreurSoukConnect):
+class QuantiteInvalideError(ErreurSoukConnectError):
     """Une quantité doit être un entier strictement positif."""
 
 
-class PanierVide(ErreurSoukConnect):
+class PanierVideError(ErreurSoukConnectError):
     """On ne peut pas commander un panier vide."""
 
 
-class TransitionInterdite(ErreurSoukConnect):
+class TransitionInterditeError(ErreurSoukConnectError):
     """Le statut actuel de la commande n'autorise pas cette action."""
+
+
+# Alias de compatibilité avec les anciens noms
+StockInsuffisant = StockInsuffisantError
+QuantiteInvalide = QuantiteInvalideError
+PanierVide = PanierVideError
+TransitionInterdite = TransitionInterditeError

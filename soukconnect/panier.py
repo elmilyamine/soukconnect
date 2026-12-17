@@ -1,4 +1,3 @@
-
 """Le panier : ce que le client s'apprête à commander."""
 
 from __future__ import annotations
@@ -7,6 +6,7 @@ from decimal import Decimal
 
 from soukconnect.client import Client
 from soukconnect.produit import Produit, verifier_quantite
+
 
 class LignePanier:
     """Un produit et sa quantité dans le panier."""
@@ -21,6 +21,7 @@ class LignePanier:
 
     def __repr__(self) -> str:
         return f"LignePanier({self.produit.sku!r}, quantite={self.quantite})"
+
 
 class Panier:
     """Le panier d'un client.

@@ -1,4 +1,3 @@
-
 """Le client de la plateforme SoukConnect."""
 
 import re
@@ -52,7 +51,4 @@ class Client:
         return hash(self._email)
 
     def __repr__(self) -> str:
-        return (
-            f"Client(nom={self._nom!r}, "
-            f"email={self._email!r}, ville={self._ville!r})"
-        )
+        return f"Client(nom={self._nom!r}, email={self._email!r}, ville={self._ville!r})"
