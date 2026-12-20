@@ -29,8 +29,13 @@ class TransitionInterditeError(ErreurSoukConnectError):
     """Le statut actuel de la commande n'autorise pas cette action."""
 
 
+class PaiementRefuseError(ErreurSoukConnectError):
+    """Un paiement a été refusé."""
+
+
 # Alias de compatibilité avec les anciens noms
 StockInsuffisant = StockInsuffisantError
 QuantiteInvalide = QuantiteInvalideError
 PanierVide = PanierVideError
 TransitionInterdite = TransitionInterditeError
+PaiementRefuse = PaiementRefuseError

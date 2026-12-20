@@ -6,29 +6,53 @@ from soukconnect.client import Client
 from soukconnect.commande import Commande
 from soukconnect.cooperative import Cooperative
 from soukconnect.outils import formater_prix
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 def main() -> None:
-    # Fatima publie deux produits de sa coopérative
+    # Création d'une coopérative
     mogador = Cooperative("Coopérative Argan Mogador", "Essaouira")
-    huile = Produit("ARG-250", "Huile d'argan 250 ml", Decimal("149.90"), 20, mogador)
-    amlou = Produit("ARG-310", "Amlou aux amandes 300 g", Decimal("89.00"), 12, mogador)
+
+    # Création des produits en stock
+    huile = ProduitEnStock(
+        "ARG-250",
+        "Huile d'argan 250 ml",
+        Decimal("149.90"),
+        20,
+        mogador,
+    )
+
+    amlou = ProduitEnStock(
+        "ARG-310",
+        "Amlou aux amandes 300 g",
+        Decimal("89.00"),
+        12,
+        mogador,
+    )
+
     mogador.publier(huile)
     mogador.publier(amlou)
 
-    # Youssef remplit son panier puis commande
+    # Création du client et de son panier
     youssef = Client("Youssef Alaoui", "youssef@example.ma", "Casablanca")
     panier = Panier(youssef)
+
     panier.ajouter(huile, 2)
     panier.ajouter(amlou)
+
+    # Transformation du panier en commande
     commande = Commande.depuis_panier(panier)
-    commande.payer()
+
+    # Paiement à la livraison
+    commande.payer(PaiementLivraison())
 
     print(f"Commande {commande.numero} — {commande.statut.value}")
+
     for ligne in commande.lignes:
         print(f"  {ligne.quantite} × {ligne.produit.nom} : {formater_prix(ligne.sous_total())}")
+
     print(f"  Livraison : {formater_prix(commande.frais_livraison())}")
     print(f"  Total     : {formater_prix(commande.total())}")
     print(f"Stock restant d'huile : {huile.stock}")
