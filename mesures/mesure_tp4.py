@@ -1,4 +1,3 @@
-
 """TP4 : comparer recherche linéaire et index, list.pop(0) et deque.popleft().
 
 Lancer depuis la racine du dépôt : python -m mesures.mesure_tp4
@@ -96,11 +95,7 @@ def main() -> None:
         print(
             f"{n:>13} | "
             + " | ".join(f"{v:>13.5f}" for v in valeurs)
-            + (
-                f"  (files : {taille_file} éléments)"
-                if taille_file != n
-                else ""
-            )
+            + (f"  (files : {taille_file} éléments)" if taille_file != n else "")
         )
 
 
